@@ -1317,7 +1317,7 @@ Total electricity cost consists of:
 2. **Energy taxes**: Government energy taxes
 3. **Supplier costs**: Your supplier's markup/fees
 4. **VAT**: Value-added tax on sum of above
-5. **Multiplier**: For calculation of productionprice in Belgium
+5. **Multiplier**: For calculation of productionprice in Belgium 
 
 Price = (market*multiplier + taxes + supplier) × (1 + VAT)
 
@@ -2041,15 +2041,15 @@ Optional: Home Assistant sensor with data.
 
 **`ha_attribute`**
 
-Home Assistant sensor the name of the attribute with the data.
+Home Assistant sensor the name of the attribute with the data. 
 
 **`ha_datetime_field`**
 
-Home Assistant sensor the name/key of the datetime-field in the list-item.
+Home Assistant sensor the name/key of the datetime-field in the list-item. 
 
 **`ha_value_field`**
 
-Home Assistant sensor the name/key of the value-field in the list-item.
+Home Assistant sensor the name/key of the value-field in the list-item. 
 
 </details>
 
