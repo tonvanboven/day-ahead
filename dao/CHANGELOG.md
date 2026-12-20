@@ -4,6 +4,38 @@
 - Test candidate based on upstream DAO 2026.11.0.
 - Retains the TvB preload controls, configurable graph colors and zero-price reference line, and external JSON API.
 
+# 2026.12.1
+Fix unbound error (reported by @JT)
+# 2026.12.0
+
+### New features and changes
+- The solver of the mip-library is changed: was CBC now HIGHS. a new solver. In short this is why: 
+  - Highs found faster a solution and 
+  - Give less "NO_SOLUTION_FOUND".
+- Implemented new extra source for meteo_forecast: openmeteo (Meteoserver is default)
+- Implemented new extra source for meteo_history: openmeteo (Knmi is default)
+- The calculation of "minimize consumption" is changed. When you choose for "minimize consumption" a extra "weight" (W) is introduced (flex setting, default 10 euro/kWh).  
+For the optimization calculation every kWh that will be consumed is accounted extra with that weight. The big advantage of this method is that this calculation only needs to be 
+executed once. Until now two or sometimes three optimizations needs te be executed.
+- complete rewrite of boiler planning, now more than one planning is possible with exended horizon
+- added temperature correction of the boiler-cop (similar to cop-correction of heatpump)
+- Rewrite of the heatpump planning with faster and better planning 
+- Downsizing of the Docker-package by removing support for self-compiling the mip-library.
+### Fixes
+- when the very first interval of a calculation is not one quarter or one hour the baseload in that period was wrong calculated
+- catch error when there are no predicted prices in db and extension > 0
+- warning when ready-datetime in HA is in the past
+- wrong planning of boiler in the "predicted prices periode"
+- when there are gaps in pv-sensor-data in the ml-training period these gaps were accounted for "0", this is corrected (reported by @tinka and @HedzerHA))
+- refactor missing records handling (reported and pr from @balk)
+- updates of several used modules
+- Read HA energy statistics from the sum column across meter resets (thanks @dewi-ny-je)
+- set neg baseload-values to 0 and set warning in logging
+- Cap the EV target to what fits before the ready time also when the EV is away or not plugged in. (reported by @DaBit)
+- Correct timeshift and dimension of Openmeteo forecast (thanks @dewi-ny-je)
+- Sort raw DataFrame to prevent excessive memory usage (thanks @Balk)
+- Fix EV switching costs at the start of the planning horizon (thanks @wolter911)
+
 # 2026.11.0
 
 ## Changes
@@ -82,6 +114,15 @@ In this version you can:
 
 # 2026.9.0.1
 - Changed the Home Assistant add-on slug to allow the TvB fork to coexist with the upstream DAO add-on.
+
+# Unreleased
+- The Docker image is about 1.4 GB smaller: the CBC solver builds that mip's cbcbox dependency
+  installs are removed (the optimizer solves with HiGHS), xgboost is replaced by xgboost-cpu (no
+  NVIDIA GPU library), the unused MySQL drivers `mysql`, `mysql-connector-python` and `mariadb` are
+  dropped (pymysql is the one in use), and compilers, npm and development headers are no longer
+  installed in the image.
+
+# 2026.9.0
 - Moved the runs of scheduler-tasks to a separate process, SIGABRT in CBC killed the scheduler (reported by @tomvandepoel3)
 - Added wget to succeed a local build of miplib (reported by @stat)
 - Corrected the "internal server error" when api called with period "vandaag", "morgen" or "vandaag_en_morgen"

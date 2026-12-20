@@ -1,5 +1,9 @@
 # Changelog 刀 DAO
 # Day Ahead Optimizer
+# 2026.12.1.rc1 (TvB testing)
+- Test release of upstream 2026.12.1 with the TvB fork's preload controls, configurable graphs, and external JSON API retained.
+- Fixed a TypeError in the battery control helper when reduce-power SoC steps are configured together with minimum power and a stop-inverter entity.
+
 # 2026.11.0.rc1
 - Test release of upstream 2026.11.0 with the TvB fork's preload controls, configurable graphs, and external JSON API retained.
 
@@ -31,7 +35,48 @@
 # 2026.9.1.rc2
 - Added configurable default UI version support.
 
-# Upstream 2026.11.0.rc2
+# Upstream 2026.12.1.rc1
+Fix unbound error (reported by @JT)
+
+# 2026.12.0.rc2
+
+### New features and changes
+Complete rewrite of the boiler-planning with more boiler starts inside the planning horizon.
+
+### Fixes
+- Cap the EV target to what fits before the ready time also when the EV is away or not plugged in. (reported by @DaBit)
+- Correct timeshift and dimension of Openmeteo forecast (thanks @dewi-ny-je)
+- Sort raw DataFrame to prevent excessive memory usage (thanks @Balk)
+- Fix EV switching costs at the start of the planning horizon (thanks @wolter911)
+
+# 2026.12.0.rc1
+
+### New features and changes
+- The solver of the mip-library is changed: was CBC now HIGHS. a new solver. In short this is why: 
+  - Highs found faster a solution and 
+  - Give less "NO_SOLUTION_FOUND".
+- Implemented new extra source for meteo_forecast: openmeteo (Meteoserver is default)
+- Implemented new extra source for meteo_history: openmeteo (Knmi is default)
+- The calculation of "minimize consumption" is changed. When you choose for "minimize consumption" a extra "weight" (W) is introduced (flex setting, default 10 euro/kWh).  
+For the optimization calculation every kWh that will be consumed is accounted extra with that weight. The big advantage of this method is that this calculation only needs to be 
+executed once. Until now two or sometimes three optimizations needs te be executed.
+- complete rewrite of boiler planning, now more than one planning is possible with exended horizon
+- added temperature correction of the boiler-cop (similar to cop-correction of heatpump)
+- For Home Assistant add-on access, set `homeassistant.address` to `http://supervisor` to use the Supervisor API and its automatic token. If your add-on setup used a legacy `ip port: 8123`, omit the port from this address. For a direct Home Assistant connection, set its URL and an explicit `homeassistant.hasstoken`.
+- Multi-string solar configurations now use a capacity-weighted circular mean for their combined azimuth, correctly averaging directions across 0° north. ML retraining needed.
+
+### Fixes
+- when the very first interval of a calculation is not one quarter or one hour the baseload in that period was wrong calculated
+- catch error when there are no predicted prices in db and extension > 0
+- warning when ready-datetime in HA is in the past
+- wrong planning of boiler in the "predicted prices periode"
+- when there are gaps in pv-sensor-data in the ml-training period these gaps were accounted for "0", this is corrected (reported by @tinka and @HedzerHA))
+- refactor missing records handling (reported and pr from @balk)
+- updates of several used modules
+- Read HA energy statistics from the sum column across meter resets (thanks @dewi-ny-je)
+- set neg baseload-values to 0 and set warning in logging
+
+# 2026.11.0.rc2
 This is the last testrelease before the next stable release (unless some finds an error that must be fixed and tested).
 
 ## Fixes
