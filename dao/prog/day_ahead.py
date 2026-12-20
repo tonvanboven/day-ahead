@@ -176,7 +176,7 @@ def _bar(ax, x, height, width=0.8, bottom=None, align="center", label=None, *, c
 
     Uses only public matplotlib API. ``color`` is required because taking the
     next colour from the axes' property cycle has no public API.
-    With ``hatch`` the bars are drawn hatched in ``color`` without a fill.
+    With ``hatch`` the bars are filled with ``color`` and hatched in black.
     """
     import matplotlib as mpl
     import numpy as np
@@ -200,8 +200,15 @@ def _bar(ax, x, height, width=0.8, bottom=None, align="center", label=None, *, c
     )
     rc = mpl.rcParams
     if hatch is not None:
-        # gearceerd: alleen de arcering in de kleur, geen vulling
-        style = {"facecolors": "none", "edgecolors": color, "linewidths": 0.0, "hatch": hatch}
+        # gearceerd: gevuld in de kleur met zwarte lijntjes erdoor
+        # (hatchcolor vraagt matplotlib >= 3.10)
+        style = {
+            "facecolors": color,
+            "edgecolors": "black",
+            "linewidths": 0.0,
+            "hatch": hatch,
+            "hatchcolor": "black",
+        }
     else:
         style = {
             "facecolors": color,
@@ -4977,7 +4984,7 @@ class DaCalc(DaBase):
                     + np.array(ev_conn_n),
                     label="EV laden (gepland,\nniet aangesloten)",
                     color=graph_colors["not_optimized"]["EV laden"],
-                    hatch="////",
+                    hatch="///",
                     align="edge",
                 )
         if M > 0:
@@ -5121,7 +5128,7 @@ class DaCalc(DaBase):
                     + np.array(ev_conn_n),
                     label="EV laden (gepland,\nniet aangesloten)",
                     color=graph_colors["optimized"]["EV laden"],
-                    hatch="////",
+                    hatch="///",
                     align="edge",
                 )
         if M > 0:

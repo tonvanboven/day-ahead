@@ -31,14 +31,13 @@ def test_plain_bar_is_filled():
     plt.close(fig)
 
 
-def test_hatched_bar_has_hatch_and_no_fill():
+def test_hatched_bar_is_filled_with_black_hatch():
     fig, ax = plt.subplots()
     coll = day_ahead._bar(
-        ax, TIJD, [-1, -1, 0, 0], width=0.01, label="EV laden (gepland)", color="yellow", hatch="////"
+        ax, TIJD, [-1, -1, 0, 0], width=0.01, label="EV laden (gepland)", color="yellow", hatch="///"
     )
-    assert coll.get_hatch() == "////"
-    face = coll.get_facecolor()
-    assert len(face) == 0 or face[0][3] == pytest.approx(0.0)  # geen vulling
-    assert tuple(coll.get_edgecolor()[0][:3]) == pytest.approx((1.0, 1.0, 0.0))  # arcering geel
+    assert coll.get_hatch() == "///"
+    assert tuple(coll.get_facecolor()[0][:3]) == pytest.approx((1.0, 1.0, 0.0))  # geel gevuld
+    assert tuple(coll.get_hatchcolor()[0][:3]) == pytest.approx((0.0, 0.0, 0.0))  # zwarte lijntjes
     assert coll.get_label() == "EV laden (gepland)"
     plt.close(fig)
